@@ -13,7 +13,8 @@ Personal Book Manager is a simple book management application developed using Py
 - Display books
 - Save books
 - Load saved books
-- Admin Mode
+- Assign priority to books
+- Support three priority levels: low, medium, high
 
 ## Requirements
 
@@ -57,3 +58,30 @@ python main.py
 ## Screenshot
 
 ![Project Screenshot](images/screenshot.png)
+
+
+## Book Priority
+
+Each book can have one of three priority levels:
+
+- **low**: Low priority
+- **medium**: Medium priority
+- **high**: High priority
+
+The priority of each book is saved along with its name in the JSON file.
+
+
+## Project Structure
+
+```text
+project/
+├── main.py
+├── books.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+└── images/
+    └── screenshot.png
+```
+
