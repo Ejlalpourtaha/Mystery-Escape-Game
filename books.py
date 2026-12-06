@@ -47,14 +47,15 @@ def load_books():
 # Show all books
 def show_books(books):
     if not books:
-        print("No books found!")
+        print("\nNo books found!")
         return
 
-    print()
-    print("========== YOUR BOOKS ==========")
+    print("\n===================================")
+    print("          MY BOOK COLLECTION")
+    print("===================================")
 
     for number, book in enumerate(books, start=1):
-        print(
-            f"{number}. {book['name']} "
-            f"| Priority: {book['priority']}"
-        )
+        print(f"Book Number : {number}")
+        print(f"Book Name   : {book['name']}")
+        print(f"Priority    : {book['priority'].upper()}")
+        print("-----------------------------------")
