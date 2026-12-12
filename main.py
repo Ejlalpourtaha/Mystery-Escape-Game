@@ -55,7 +55,7 @@ if key == True:
 
     if password == "1234":
         print("\nThe door is open!")
-        print("Congratulations! You escaped!")
+        print("You escaped successflly!")
         print("YOU WIN!")
 
     else:

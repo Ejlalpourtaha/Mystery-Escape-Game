@@ -54,19 +54,5 @@ def main():
     show_intro()
     play_room()
 
-book_name = input("Enter book name: ")
 
-priority = input("Enter priority (low/medium/high): ").lower()
-
-while priority not in ["low", "medium", "high"]:
-    print("Invalid priority!")
-    priority = input("Enter priority (low/medium/high): ").lower()
-
-book = {
-    "name": book_name,
-    "priority": priority
-}
-
-books.append(book)
-main()
 
