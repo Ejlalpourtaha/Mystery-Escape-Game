@@ -1,53 +1,43 @@
 
-# Personal Book Manager
+# Mystery Escape Game
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![Python](images/screenshot_win.png)
+![python](images/screenshot_loss.png)
 
 ## Description
 
-Personal Book Manager is a simple book management application developed using Python.
+Mystery Escape Game is a simple text-based adventure game developed using Python.
+
+The player is trapped in a mysterious house and must solve puzzles, find a key, and discover the password to escape.
 
 ## Features
 
-- Add multiple books
-- Display books
-- Save books
-- Load saved books
-- Assign priority to books
-- Support three priority levels: low, medium, high
+- Two different rooms
+- Find a hidden key
+- Hint system
+- Password puzzle
+- Win and lose system
+- Simple text-based gameplay
 
 ## Requirements
 
-- Python
-- python-dotenv
+- Python 3.x
 
 ## Installation
 
-Install the required packages using:
+Clone the repository:
 
 ```bash
-pip install -r requirements.txt
+git clone YOUR_REPOSITORY_URL
 ```
 
-## Environment Setup
+Go to the project folder:
 
-Create a `.env` file in the project folder.
-
-The `.env.example` file is a template that shows the required environment variables.
-
-Add the following variable to your `.env` file:
-
-```env
-BOOK_MANAGER_ADMIN_PASSWORD=your_password_here
+```bash
+cd Mystery-Escape-Game
 ```
 
-Replace `your_password_here` with your own password.
-
-**Important:** Never upload `.env` to GitHub. Keep `.env.example` in the repository.
-
-## Run the Program
-
-The main file of the project is `main.py`.
+## Run the Game
 
 Run the program using:
 
@@ -55,33 +45,38 @@ Run the program using:
 python main.py
 ```
 
-## Screenshot
+## How to Play
 
-![Project Screenshot](images/screenshot.png)
+1. Start the game.
+2. Choose an object in Room 1.
+3. Find the hidden key under the table.
+4. Use the hint system if you need help.
+5. Enter Room 2.
+6. Find and enter the correct password.
+7. Escape from the house!
 
+## Game Rules
 
-## Book Priority
-
-Each book can have one of three priority levels:
-
-- **low**: Low priority
-- **medium**: Medium priority
-- **high**: High priority
-
-The priority of each book is saved along with its name in the JSON file.
-
+- Choose the correct objects.
+- Find the hidden key.
+- Enter the correct password: `1234`.
+- Complete both rooms to win.
 
 ## Project Structure
 
 ```text
-project/
+Mystery-Escape-Game/
+│
 ├── main.py
-├── books.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
 ├── README.md
-└── images/
-    └── screenshot.png
+└── .gitignore
 ```
+
+## Author
+
+Created as a Python programming project.
+
+## License
+
+This project is for educational purposes.
 

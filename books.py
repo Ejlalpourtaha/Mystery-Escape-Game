@@ -1,61 +1,79 @@
 
-import json
+# Display the game title
+def show_title():
+    print("==============================")
+    print("     MYSTERY ESCAPE GAME")
+    print("==============================")
 
 
-# Save books in JSON file
-def save_books(books):
-    with open("books.json", "w", encoding="utf-8") as file:
-        json.dump(books, file, ensure_ascii=False, indent=4)
+# Room 1
+def room_one():
+    print("\n========== ROOM 1 ==========")
+    print("1. Table")
+    print("2. Closet")
+    print("3. Chest")
+
+    choice = input("Choose an object: ")
+
+    if choice == "1":
+        print("You found a key!")
+        return True
+
+    elif choice == "2":
+        print("The closet is empty!")
+        return False
+
+    elif choice == "3":
+        print("The chest is locked!")
+        return False
+
+    else:
+        print("Invalid choice!")
+        return False
 
 
-# Load saved books
-def load_books():
-    try:
-        with open("books.json", "r", encoding="utf-8") as file:
-            books = json.load(file)
-
-            if not isinstance(books, list):
-                return []
-
-            # Support old books saved as simple names
-            updated_books = []
-
-            for book in books:
-                if isinstance(book, str):
-                    updated_books.append({
-                        "name": book,
-                        "priority": "medium"
-                    })
-
-                elif (
-                    isinstance(book, dict)
-                    and isinstance(book.get("name"), str)
-                    and book.get("priority") in ["low", "medium", "high"]
-                ):
-                    updated_books.append(book)
-
-            return updated_books
-
-    except FileNotFoundError:
-        return []
-
-    except json.JSONDecodeError:
-        print("The books file is empty or invalid.")
-        return []
+# Hint system
+def give_hint():
+    print("\nHINT: Look under the table!")
 
 
-# Show all books
-def show_books(books):
-    if not books:
-        print("\nNo books found!")
-        return
+# Room 2
+def room_two():
+    print("\n========== ROOM 2 ==========")
+    print("Find the password to escape.")
+    print("Hint: The password is 1234")
 
-    print("\n===================================")
-    print("          MY BOOK COLLECTION")
-    print("===================================")
+    password = input("Enter the password: ")
 
-    for number, book in enumerate(books, start=1):
-        print(f"Book Number : {number}")
-        print(f"Book Name   : {book['name']}")
-        print(f"Priority    : {book['priority'].upper()}")
-        print("-----------------------------------")
+    if password == "1234":
+        print("\nThe door is open!")
+        print("Congratulations! YOU WIN!")
+    else:
+        print("\nWrong password!")
+        print("GAME OVER!")
+
+
+# Main game
+def main():
+    show_title()
+
+    print("\nYou are trapped in a mysterious house!")
+    print("Find the key to escape.")
+
+    key = room_one()
+
+    if key == False:
+        hint = input("\nDo you need a hint? (yes/no): ")
+
+        if hint.lower() == "yes":
+            give_hint()
+            key = room_one()
+
+    if key == True:
+        room_two()
+    else:
+        print("\nYou couldn't find the key!")
+        print("GAME OVER!")
+
+
+main()

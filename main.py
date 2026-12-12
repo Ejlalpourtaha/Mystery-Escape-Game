@@ -1,143 +1,67 @@
 
-from books import load_books, save_books, show_books
+print("================================")
+print("       MYSTERY ESCAPE GAME")
+print("================================")
 
+print("You are trapped in a mysterious house!")
+print("You must escape through two rooms.")
 
-def show_intro():
-    print("==============================")
-    print("     MYSTERY ESCAPE GAME")
-    print("==============================")
-    print()
-    print("You wake up in a locked room.")
-    print("You need to find a way to escape.")
-    print()
+# Room 1
+print("\n========== ROOM 1 ==========")
+print("There are three objects in the room:")
+print("1. Table")
+print("2. Closet")
+print("3. Chest")
 
+choice = input("What do you want to check? ")
 
-def play_room():
-    has_key = False
+key = False
 
-    while True:
-        print()
-        print("What do you want to do?")
-        print("1. Check the door")
-        print("2. Look under the table")
-        print("3. Look at the window")
+if choice == "1":
+    print("You found a key under the table!")
+    key = True
 
-        choice = input("Choose 1, 2, or 3: ")
+elif choice == "2":
+    print("The closet is empty!")
 
-        if choice == "1":
-            if has_key:
-                print()
-                print("You use the key.")
-                print("The door opens!")
-                print("You escaped the room!")
-                return
-            else:
-                print()
-                print("The door is locked.")
+elif choice == "3":
+    print("The chest is locked!")
 
-        elif choice == "2":
-            if has_key:
-                print()
-                print("There is nothing else under the table.")
-            else:
-                print()
-                print("You found a small key!")
-                has_key = True
+else:
+    print("Invalid choice!")
 
-        elif choice == "3":
-            print()
-            print("The window is too high to reach.")
+# Hint System
+if key == False:
+    hint = input("\nEnter H for a hint: ")
 
-        else:
-            print()
-            print("Invalid choice!")
+    if hint.lower() == "h":
+        print("Hint: Look under the table!")
 
-
-# Add a new book
-def add_book(books):
-    book_name = input("Enter book name: ").strip()
-
-    if not book_name:
-        print("Book name cannot be empty!")
-        return
-
-    priority = input(
-        "Enter priority (low/medium/high): "
-    ).strip().lower()
-
-    while priority not in ["low", "medium", "high"]:
-        print("Invalid priority!")
-        priority = input(
-            "Enter priority (low/medium/high): "
-        ).strip().lower()
-
-    book = {
-        "name": book_name,
-        "priority": priority
-    }
-
-    books.append(book)
-
-    save_books(books)
-
-    print("Book added successfully!")
-
-
-# Book Manager menu
-def book_manager():
-    books = load_books()
-
-    while True:
-        print()
-        print("==============================")
-        print("      PERSONAL BOOK MANAGER")
-        print("==============================")
-        print("1. Add a book")
-        print("2. Show books")
-        print("3. Back to main menu")
-
-        choice = input("Choose an option: ")
+        choice = input("Try again: ")
 
         if choice == "1":
-            add_book(books)
+            print("Great! You found the key!")
+            key = True
 
-        elif choice == "2":
-            show_books(books)
+# Room 2
+if key == True:
 
-        elif choice == "3":
-            break
+    print("\n========== ROOM 2 ==========")
+    print("You need a password to escape.")
 
-        else:
-            print("Invalid choice!")
+    print("There is a number on the wall: 1234")
 
+    password = input("Enter the password: ")
 
-# Main menu
-def main():
-    while True:
-        print()
-        print("==============================")
-        print("          MAIN MENU")
-        print("==============================")
-        print("1. Play Mystery Escape Game")
-        print("2. Personal Book Manager")
-        print("3. Exit")
+    if password == "1234":
+        print("\nThe door is open!")
+        print("Congratulations! You escaped!")
+        print("YOU WIN!")
 
-        choice = input("Choose an option: ")
+    else:
+        print("\nWrong password!")
+        print("GAME OVER!")
 
-        if choice == "1":
-            show_intro()
-            play_room()
-
-        elif choice == "2":
-            book_manager()
-
-        elif choice == "3":
-            print("Goodbye!")
-            break
-
-        else:
-            print("Invalid choice!")
-
-
-if __name__ == "__main__":
-    main()
+else:
+    print("\nYou couldn't find the key!")
+    print("GAME OVER!")
