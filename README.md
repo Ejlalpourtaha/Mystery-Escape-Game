@@ -74,7 +74,7 @@ Mystery-Escape-Game/
 
 ## Author
 
-Created as a Python programming project.
+Created by Mohammad Taha Ejlalpour
 
 ## License
 
