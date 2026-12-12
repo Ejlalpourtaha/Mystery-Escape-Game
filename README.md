@@ -2,7 +2,7 @@
 # Mystery Escape Game
 
 ![Python](images/screenshot_win.png)
-![python](images/screenshot_loss.png)
+![Python](images/screenshot_loss.png)
 
 ## Description
 
@@ -21,7 +21,7 @@ The player is trapped in a mysterious house and must solve puzzles, find a key, 
 
 ## Requirements
 
-- Python 3.x
+- Python 3
 
 ## Installation
 
