@@ -36,7 +36,7 @@ The player is trapped in a mysterious house and must solve puzzles, find a key, 
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone(https://github.com/Ejlalpourtaha/Mystery-Escape-Game)
 ```
 
 Go to the project folder:
