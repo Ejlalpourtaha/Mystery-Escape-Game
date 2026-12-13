@@ -6,6 +6,29 @@ print("================================")
 print("You are trapped in a mysterious house!")
 print("You must escape through two rooms.")
 
+# Inventory System
+inventory = []
+
+
+def add_item(item):
+    if item not in inventory:
+        inventory.append(item)
+        print(f"{item} added to your inventory!")
+
+
+def show_inventory():
+    print("\n========== INVENTORY ==========")
+
+    if len(inventory) == 0:
+        print("Your inventory is empty!")
+
+    else:
+        for item in inventory:
+            print("-", item)
+
+    print("===============================")
+
+
 # Room 1
 print("\n========== ROOM 1 ==========")
 print("There are three objects in the room:")
@@ -20,6 +43,7 @@ key = False
 if choice == "1":
     print("You found a key under the table!")
     key = True
+    add_item("Key")
 
 elif choice == "2":
     print("The closet is empty!")
@@ -42,6 +66,17 @@ if key == False:
         if choice == "1":
             print("Great! You found the key!")
             key = True
+            add_item("Key")
+
+# Inventory Menu
+if key == True:
+
+    show_choice = input(
+        "\nDo you want to view your inventory? (y/n): "
+    )
+
+    if show_choice.lower() == "y":
+        show_inventory()
 
 # Room 2
 if key == True:
